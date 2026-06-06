@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontent Reja — Iyun 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --card: #FFFFFF;
+  --accent: #2D4A3E;
+  --accent2: #C8A96E;
+  --text: #1A1A18;
+  --muted: #7A7A72;
+  --border: #E8E4DC;
+  --info-bg: #EAF3E8;
+  --info-txt: #2D4A3E;
+  --promo-bg: #FDF3E3;
+  --promo-txt: #8B5E1A;
+  --today-accent: #C8A96E;
+  --radius: 16px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: var(--accent);
+  padding: 32px 20px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(200,169,110,0.15);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -20px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(200,169,110,0.08);
+}
+.header-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 8px;
+  position: relative;
+}
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: #fff;
+  line-height: 1.1;
+  position: relative;
+  margin-bottom: 6px;
+}
+.header-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  position: relative;
+}
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 16px;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-num.gold { color: var(--accent2); }
+.stat-num.green { color: var(--accent); }
+.stat-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+.flt {
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-weight: 500;
+  transition: all .2s;
+}
+.flt.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* WEEK GROUP */
+.week-group { padding: 0 16px; margin-bottom: 8px; }
+.week-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 16px 0 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.cards { display: flex; flex-direction: column; gap: 8px; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: opacity .3s;
+  border: 1.5px solid transparent;
+}
+.card.today { border-color: var(--today-accent); }
+.card.is-done { opacity: 0.5; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* DATE CIRCLE */
+.date-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+}
+.date-circle.tc {
+  background: var(--today-accent);
+  border-color: var(--today-accent);
+}
+.dc-day { font-size: 16px; font-weight: 600; line-height: 1; color: var(--text); }
+.dc-wd { font-size: 10px; color: var(--muted); line-height: 1.4; }
+.tc .dc-day { color: #fff; }
+.tc .dc-wd { color: rgba(255,255,255,0.7); }
+
+.head-info { flex: 1; min-width: 0; }
+.h-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 5px;
+  transition: all .2s;
+}
+.h-title.done { text-decoration: line-through; color: var(--muted); }
+.badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+.b-info { background: var(--info-bg); color: var(--info-txt); }
+.b-promo { background: var(--promo-bg); color: var(--promo-txt); }
+.b-type { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+.b-today { background: var(--today-accent); color: #fff; }
+
+.chev {
+  font-size: 22px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform .25s cubic-bezier(.4,0,.2,1);
+  line-height: 1;
+  margin-top: 1px;
+}
+.chev.open { transform: rotate(180deg); }
+
+/* DETAIL */
+.detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s cubic-bezier(.4,0,.2,1);
+  border-top: 1px solid transparent;
+}
+.detail.vis {
+  max-height: 600px;
+  border-top-color: var(--border);
+}
+.detail-inner { padding: 14px 16px 16px; }
+
+.sec-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.plat-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.plat-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all .2s;
+}
+.plat-btn.on-ig {
+  background: #FFF0EC;
+  border-color: #E1306C;
+  color: #C13584;
+}
+.plat-btn.on-tg {
+  background: #E8F4FF;
+  border-color: #0088cc;
+  color: #006aaa;
+}
+
+.done-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .3px;
+}
+.done-btn:active { transform: scale(0.98); }
+.done-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.list-wrap { padding-bottom: 60px; }
+.empty { padding: 48px 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+/* PROGRESS BAR */
+.progress-wrap { padding: 0 16px 12px; }
+.progress-bg {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 4px;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Iyun 2026</div>
+  <div class="header-title">Kontent<br><em style="font-style:italic;color:var(--accent2)">Reja</em></div>
+  <div class="header-sub" id="header-sub">Yuklanmoqda...</div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-num" id="s-total">26</div>
+    <div class="stat-lbl">Jami post</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num green" id="s-done">0</div>
+    <div class="stat-lbl">Bajarildi</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num gold" id="s-left">26</div>
+    <div class="stat-lbl">Qoldi</div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+</div>
+
+<div class="filters">
+  <button class="flt on" onclick="setFilter('all',this)">Hammasi</button>
+  <button class="flt" onclick="setFilter('malumot',this)">Ma'lumot</button>
+  <button class="flt" onclick="setFilter('targibot',this)">Targ'ibot</button>
+  <button class="flt" onclick="setFilter('video',this)">Video</button>
+  <button class="flt" onclick="setFilter('karusel',this)">Karusel</button>
+</div>
+
+<div class="list-wrap" id="list-wrap"></div>
+
+<div class="footer">Barcha huquqlar himoyalangan · Iyun 2026</div>
+
+<script>
+const TODAY = new Date().toISOString().slice(0,10);
+const WD_SHORT = ['Yak','Du','Se','Cho','Pay','Ju','Sha'];
+const WD_FULL = ['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+function parseDate(d){const[dd,mm,yy]=d.split('.');return `${yy}-${mm}-${dd}`;}
+function wd(iso){return WD_SHORT[new Date(iso+'T12:00:00').getDay()];}
+function wdFull(iso){return WD_FULL[new Date(iso+'T12:00:00').getDay()];}
+
+const raw=[
+  ['Basseyn','05.06.2026','Malumot','Karusel'],
+  ['Target','06.06.2026','Targibot','Video'],
+  ['Ota-ona','07.06.2026','Targibot','Video'],
+  ['Lager','08.06.2026','Malumot','Video'],
+  ['Pochemuchka','09.06.2026','Malumot','Video'],
+  ['Tadbir','10.06.2026','Malumot','Video'],
+  ['Qabul 10-11-sinf','11.06.2026','Targibot','Video'],
+  ['Target','12.06.2026','Targibot','Video'],
+  ['Pitaniya','13.06.2026','Malumot','Video'],
+  ["Mashg'ulot",'14.06.2026','Malumot','Video'],
+  ['Ota-ona','15.06.2026','Targibot','Video'],
+  ['Trend video','16.06.2026','Targibot','Video'],
+  ['Tadbir','17.06.2026','Malumot','Video'],
+  ['Lager','18.06.2026','Malumot','Karusel'],
+  ['Target','19.06.2026','Targibot','Video'],
+  ['Ota-ona','20.06.2026','Targibot','Video'],
+  ['Pochemuchka','21.06.2026','Malumot','Video'],
+  ['Lager','22.06.2026','Malumot','Video'],
+  ['Trend video','23.06.2026','Targibot','Video'],
+  ['Qabul 10-11-sinf','24.06.2026','Targibot','Video'],
+  ['Tadbir','25.06.2026','Malumot','Video'],
+  ['Lager','26.06.2026','Malumot','Video'],
+  ["Mashg'ulot",'27.06.2026','Malumot','Video'],
+  ['Pochemuchka','28.06.2026','Targibot','Video'],
+  ['Tadbir','29.06.2026','Targibot','Video'],
+  ['Ota-ona','30.06.2026','Targibot','Video'],
+];
+
+const posts = raw.map((r,i)=>({id:i+1,name:r[0],date:parseDate(r[1]),rub:r[2],tur:r[3]}));
+const doneMap={};const igMap={};const tgMap={};
+posts.forEach(p=>{doneMap[p.id]=false;igMap[p.id]=false;tgMap[p.id]=false;});
+
+// today info
+const todayD=new Date(TODAY+'T12:00:00');
+document.getElementById('header-sub').textContent=wdFull(TODAY)+', '+TODAY.split('-').reverse().join('.');
+updateStats();
+
+let curFilter='all';
+
+function updateStats(){
+  const done=Object.values(doneMap).filter(Boolean).length;
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-left').textContent=posts.length-done;
+  document.getElementById('progress').style.width=(done/posts.length*100).toFixed(1)+'%';
+}
+
+function setFilter(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.flt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+function toggleDetail(id){
+  const d=document.getElementById('det-'+id);
+  const c=document.getElementById('chev-'+id);
+  const open=d.classList.contains('vis');
+  d.classList.toggle('vis',!open);
+  c.classList.toggle('open',!open);
+}
+
+function toggleIG(id,el){igMap[id]=!igMap[id];el.classList.toggle('on-ig',igMap[id]);}
+function toggleTG(id,el){tgMap[id]=!tgMap[id];el.classList.toggle('on-tg',tgMap[id]);}
+
+function toggleDone(id){
+  doneMap[id]=!doneMap[id];
+  const btn=document.getElementById('dbtn-'+id);
+  const title=document.getElementById('htitle-'+id);
+  const card=document.getElementById('card-'+id);
+  if(btn){btn.classList.toggle('active',doneMap[id]);btn.textContent=doneMap[id]?'✓ Bajarildi':'Bajarildi deb belgilash';}
+  if(title) title.classList.toggle('done',doneMap[id]);
+  if(card) card.classList.toggle('is-done',doneMap[id]);
+  updateStats();
+}
+
+function getWeekLabel(iso){
+  const d=new Date(iso+'T12:00:00');
+  const day=d.getDate();
+  const end=Math.min(30,day+6);
+  return `${day}–${end} iyun`;
+}
+
+function render(){
+  const wrap=document.getElementById('list-wrap');
+  const filtered=posts.filter(p=>{
+    if(curFilter==='malumot') return p.rub==='Malumot';
+    if(curFilter==='targibot') return p.rub==='Targibot';
+    if(curFilter==='video') return p.tur==='Video';
+    if(curFilter==='karusel') return p.tur==='Karusel';
+    return true;
+  });
+  if(!filtered.length){wrap.innerHTML='<div class="empty">Hech narsa topilmadi</div>';return;}
+
+  // group by week
+  const weeks={};
+  filtered.forEach(p=>{
+    const d=new Date(p.date+'T12:00:00');
+    const wk=Math.floor((d.getDate()-1)/7);
+    if(!weeks[wk]) weeks[wk]={label:getWeekLabel(p.date),posts:[]};
+    weeks[wk].posts.push(p);
+  });
+
+  let html='';
+  Object.values(weeks).forEach(wk=>{
+    html+=`<div class="week-group"><div class="week-label">${wk.label}</div><div class="cards">`;
+    wk.posts.forEach(p=>{
+      const day=p.date.split('-')[2];
+      const isToday=p.date===TODAY;
+      const isDone=doneMap[p.id];
+      const rubBadge=p.rub==='Malumot'?'<span class="badge b-info">Ma\'lumot</span>':'<span class="badge b-promo">Targ\'ibot</span>';
+      html+=`<div class="card${isToday?' today':''}${isDone?' is-done':''}" id="card-${p.id}">
+        <div class="card-head" onclick="toggleDetail(${p.id})">
+          <div class="date-circle${isToday?' tc':''}">
+            <div class="dc-day">${day}</div>
+            <div class="dc-wd">${wd(p.date)}</div>
+          </div>
+          <div class="head-info">
+            <div class="h-title${isDone?' done':''}" id="htitle-${p.id}">${p.name}</div>
+            <div class="badges">${rubBadge}<span class="badge b-type">${p.tur}</span>${isToday?'<span class="badge b-today">Bugun</span>':''}</div>
+          </div>
+          <span class="chev" id="chev-${p.id}">⌄</span>
+        </div>
+        <div class="detail" id="det-${p.id}">
+          <div class="detail-inner">
+            <div class="sec-label">Platforma tanlash</div>
+            <div class="plat-row">
+              <button class="plat-btn${igMap[p.id]?' on-ig':''}" onclick="toggleIG(${p.id},this)">📷 Instagram</button>
+              <button class="plat-btn${tgMap[p.id]?' on-tg':''}" onclick="toggleTG(${p.id},this)">✈️ Telegram</button>
+            </div>
+            <button class="done-btn${isDone?' active':''}" id="dbtn-${p.id}" onclick="toggleDone(${p.id})">${isDone?'✓ Bajarildi':'Bajarildi deb belgilash'}</button>
+          </div>
+        </div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  wrap.innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>
